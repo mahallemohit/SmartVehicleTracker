@@ -1,0 +1,143 @@
+/* General page styling */
+body {
+  background-color: #1e2a38;   /* deep navy background */
+  color: #f5f5f5;
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+/* Navbar styling */
+.navbar {
+  background: linear-gradient(90deg, #0f4c75, #3282b8); /* gradient blue */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar h1 {
+  margin: 0;
+  font-size: 24px;
+  color: #ffd369; /* accent yellow */
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.navbar ul li a {
+  color: #f5f5f5;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.navbar ul li a:hover {
+  color: #ffd369;
+  transform: scale(1.05);
+}
+
+/* Container sections */
+.container {
+  padding: 25px;
+  margin-bottom: 20px;
+  background-color: rgba(45, 64, 89, 0.6);
+  border-radius: 10px;
+}
+
+h2 {
+  color: #ffd369;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #3282b8;
+  padding-bottom: 5px;
+}
+
+/* Cards for logs */
+.log-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.card {
+  background-color: #2d4059;
+  border-radius: 10px;
+  padding: 20px;
+  width: 250px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  transition: 0.3s ease;
+}
+
+.card:hover {
+  background-color: #3b536d;
+  transform: translateY(-5px);
+}
+
+.card h3 {
+  margin-top: 0;
+  color: #ffd369;
+  font-size: 18px;
+}
+
+/* Status colors */
+.status-authorized {
+  color: #27ae60; /* green */
+  font-weight: bold;
+}
+
+.status-unauthorized {
+  color: #e74c3c; /* red */
+  font-weight: bold;
+}
+
+/* Camera control buttons */
+.control-btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-right: 10px;
+  transition: all 0.3s ease;
+}
+
+.control-btn.start {
+  background-color: #27ae60;
+  color: #fff;
+}
+
+.control-btn.start:hover {
+  background-color: #2ecc71;
+  box-shadow: 0 0 10px rgba(39, 174, 96, 0.7);
+}
+
+.control-btn.stop {
+  background-color: #e74c3c;
+  color: #fff;
+}
+
+.control-btn.stop:hover {
+  background-color: #c0392b;
+  box-shadow: 0 0 10px rgba(231, 76, 60, 0.7);
+}
+
+/* Camera feed styling */
+.camera-feed {
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.6);
+  margin-top: 10px;
+  transition: transform 0.3s ease;
+}
+
+.camera-feed:hover {
+  transform: scale(1.02);
+}

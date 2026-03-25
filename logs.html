@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vehicle Logs</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <h1>Smart Vehicle Tracker</h1>
+    <ul>
+      <li><a href="/">Dashboard</a></li>
+      <li><a href="/logs">Logs</a></li>
+      <li><a href="/settings">Settings</a></li>
+      <!-- ✅ New clickable tabs -->
+      <li><a href="/recent_entries">Recent Vehicle Entries</a></li>
+      <li><a href="/faces">Faces Captured</a></li>
+      <li><a href="/authorized">Authorized Plates</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h2>All Vehicle Logs</h2>
+    <table class="logs-table">
+      <thead>
+        <tr>
+          <th>Plate</th>
+          <th>Status</th>
+          <th>Timestamp</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for plate_number, status, timestamp in logs %}
+        <tr>
+          <td>{{ plate_number }}</td>
+          <td>{{ status }}</td>
+          <td>{{ timestamp }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

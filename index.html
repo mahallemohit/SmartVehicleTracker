@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Vehicle Tracker Dashboard</title>
+  <!-- ✅ CSS served directly from Flask route -->
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <h1><i class="fas fa-car"></i> Smart Vehicle Tracker</h1>
+    <ul>
+      <li><a href="/">Dashboard</a></li>
+      <li><a href="/logs">Logs</a></li>
+      <li><a href="/settings">Settings</a></li>
+      <li><a href="/recent_entries">Recent Vehicle Entries</a></li>
+      <li><a href="/faces">Faces Captured</a></li>
+      <li><a href="/authorized">Authorized Plates</a></li>
+    </ul>
+  </nav>
+
+  <!-- Recent Vehicle Entries -->
+  <div class="container">
+    <h2>Recent Vehicle Entries</h2>
+    <div class="log-cards">
+      {% for plate_number, status, timestamp in logs %}
+      <div class="card">
+        <h3><i class="fas fa-id-card"></i> {{ plate_number }}</h3>
+        <p>Status: 
+          {% if status == 'Authorized' %}
+            <span class="status-authorized">{{ status }}</span>
+          {% else %}
+            <span class="status-unauthorized">{{ status }}</span>
+          {% endif %}
+        </p>
+        <p><i class="fas fa-clock"></i> {{ timestamp }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Camera Control -->
+  <div class="container">
+    <h2>Camera Control</h2>
+    <form method="post" action="/start_camera">
+      <button type="submit" class="control-btn start"><i class="fas fa-play"></i> Start Camera</button>
+    </form>
+    <form method="post" action="/stop_camera">
+      <button type="submit" class="control-btn stop"><i class="fas fa-stop"></i> Stop Camera</button>
+    </form>
+  </div>
+
+  <!-- Live Camera Feed -->
+  <div class="container">
+    <h2>Live Camera Feed</h2>
+    <img src="{{ url_for('video_feed') }}" width="640" height="480" class="camera-feed">
+  </div>
+</body>
+</html>

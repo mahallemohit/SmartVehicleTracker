@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Faces Captured</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <h1>Smart Vehicle Tracker</h1>
+    <ul>
+      <li><a href="/">Dashboard</a></li>
+      <li><a href="/logs">Logs</a></li>
+      <li><a href="/settings">Settings</a></li>
+      <li><a href="/recent_entries">Recent Vehicle Entries</a></li>
+      <li><a href="/faces">Faces Captured</a></li>
+      <li><a href="/authorized">Authorized Plates</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h2>Faces Captured</h2>
+    <div class="log-cards">
+      {% for timestamp, path in faces %}
+      <div class="card">
+        <p><i class="fas fa-clock"></i> {{ timestamp }}</p>
+        <!-- ✅ Use Flask route to serve images from faces/ -->
+        <img src="{{ url_for('serve_face', filename=path) }}" 
+             alt="Face" width="150" 
+             style="border-radius: 8px; box-shadow: 0 0 5px #000;">
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</body>
+</html>

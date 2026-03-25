@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Settings - Smart Vehicle Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <h1>Smart Vehicle Tracker</h1>
+    <ul>
+      <li><a href="/">Dashboard</a></li>
+      <li><a href="/logs">Logs</a></li>
+      <li><a href="/settings">Settings</a></li>
+      <!-- ✅ New clickable tabs -->
+      <li><a href="/recent_entries">Recent Vehicle Entries</a></li>
+      <li><a href="/faces">Faces Captured</a></li>
+      <li><a href="/authorized">Authorized Plates</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h2>Manage Registered Plates</h2>
+    <p>Here you can add or remove vehicle plates from the system.</p>
+
+    <div class="settings-card">
+      <form method="post" action="/add_plate">
+        <label for="plate">Add New Plate:</label>
+        <input type="text" id="plate" name="plate" placeholder="Enter plate number" required>
+        <button type="submit">Add Plate</button>
+      </form>
+    </div>
+
+    <div class="settings-card">
+      <form method="post" action="/remove_plate">
+        <label for="plate_remove">Remove Plate:</label>
+        <input type="text" id="plate_remove" name="plate_remove" placeholder="Enter plate number" required>
+        <button type="submit">Remove Plate</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
